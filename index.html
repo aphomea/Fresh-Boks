@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreshBoks — Bahan Segar & Meal Kit Siap Masak</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-[#FAFAF5] text-slate-800 antialiased">
+
+  <!-- Top Delivery Bar -->
+  <div class="bg-[#15803D] text-white text-xs py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span>🌿</span>
+        <span><strong>Klik, Panen, Kirim!</strong> Gratis ongkir min. belanja Rp100.000 dengan kode <code class="bg-white/20 px-1.5 py-0.5 rounded font-mono">FRESHBOKS20</code></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <label for="areaSelect" class="opacity-90">Area Pengiriman:</label>
+        <select id="areaSelect" class="bg-white/15 text-white border border-white/30 rounded px-2 py-0.5 text-xs focus:outline-none">
+          <option value="Medan" class="text-slate-900">Medan Kota</option>
+          <option value="Jabodetabek" class="text-slate-900">Jabodetabek</option>
+          <option value="Bandung" class="text-slate-900">Bandung</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-3.5 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-[#16A34A] flex items-center justify-center text-white font-extrabold text-xl shadow-sm">
+          FB
+        </div>
+        <div>
+          <span class="text-xl font-extrabold tracking-tight text-slate-900">Fresh<span class="text-[#16A34A]">Boks</span></span>
+          <p class="text-[11px] text-slate-500 leading-none">Farm-to-Table & Meal Kit</p>
+        </div>
+      </a>
+
+      <!-- Search Bar -->
+      <div class="flex-1 max-w-xl relative">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Cari meal kit siap masak, sayur organik, ayam, bumbu..."
+          class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-100 border border-transparent focus:bg-white focus:border-[#16A34A] focus:ring-2 focus:ring-[#16A34A]/20 text-sm transition"
+        />
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+        </svg>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button id="openTrackerBtn" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 hover:border-[#16A34A] text-xs font-semibold text-slate-700 transition">
+          <span>🚚</span>
+          <span>Lacak Pesanan</span>
+        </button>
+
+        <button id="openCartBtn" class="relative inline-flex items-center gap-2 bg-[#16A34A] hover:bg-[#15803D] text-white px-4 py-2.5 rounded-xl text-sm font-semibold shadow-sm transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <span class="hidden md:inline">Keranjang</span>
+          <span id="cartBadge" class="bg-amber-400 text-slate-900 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Category Tabs -->
+    <nav class="max-w-7xl mx-auto px-4 pb-3 flex items-center gap-2 overflow-x-auto no-scrollbar" id="categoryTabs">
+      <button data-category="all" class="cat-btn active px-4 py-1.5 rounded-full text-xs font-semibold bg-[#16A34A] text-white transition shrink-0">Semua Produk</button>
+      <button data-category="mealkit" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition shrink-0">🍱 Meal Kit Siap Masak</button>
+      <button data-category="sayur" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition shrink-0">🥬 Sayur Segar</button>
+      <button data-category="protein" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition shrink-0">🍗 Protein & Lauk</button>
+      <button data-category="bumbu" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition shrink-0">🧄 Bumbu & Rempah</button>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="max-w-7xl mx-auto px-4 pt-6 pb-4">
+    <div class="rounded-3xl bg-gradient-to-r from-[#14532D] via-[#166534] to-[#16A34A] text-white p-6 md:p-10 relative overflow-hidden shadow-lg">
+      <div class="max-w-2xl relative z-10">
+        <span class="inline-block bg-white/15 backdrop-blur px-3 py-1 rounded-full text-xs font-semibold mb-3">
+          🌱 Panen Pagi • Takaran Pas • Tanpa Bahan Terbuang
+        </span>
+        <h1 class="text-2xl md:text-4xl font-extrabold leading-tight mb-3">
+          Masak Rumahan Praktis dalam <span class="text-amber-300">15 Menit</span> dengan FreshBoks
+        </h1>
+        <p class="text-sm md:text-base text-green-100 mb-6">
+          Bahan segar langsung dari petani lokal, sudah ditimbang sesuai porsi, lengkap dengan bumbu racik & panduan resep langkah demi langkah.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <button onclick="filterCategory('mealkit')" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold px-5 py-2.5 rounded-xl text-sm shadow transition">
+            Jelajahi Paket Meal Kit
+          </button>
+          <button onclick="filterCategory('sayur')" class="bg-white/15 hover:bg-white/25 text-white font-semibold px-5 py-2.5 rounded-xl text-sm border border-white/25 transition">
+            Belanja Sayur Segar
+          </button>
+        </div>
+      </div>
+
+      <!-- Value Props Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-8 pt-6 border-t border-white/15 text-xs">
+        <div class="flex items-center gap-2.5">
+          <span class="text-xl">♻️</span>
+          <div>
+            <p class="font-bold">Zero Food Waste</p>
+            <p class="text-green-100">Takaran bahan pas per porsi makan</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <span class="text-xl">⏱️</span>
+          <div>
+            <p class="font-bold">Hemat Waktu 70%</p>
+            <p class="text-green-100">Bahan siap olah & resep anti gagal</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <span class="text-xl">🚜</span>
+          <div>
+            <p class="font-bold">Langsung dari Petani</p>
+            <p class="text-green-100">Kesegaran terjaga hingga pintu rumah</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Catalog -->
+  <main class="max-w-7xl mx-auto px-4 py-6">
+    <div class="flex items-center justify-between mb-5">
+      <div>
+        <h2 class="text-lg md:text-xl font-bold text-slate-900" id="catalogTitle">Semua Pilihan Segar Hari Ini</h2>
+        <p class="text-xs text-slate-500" id="productCountLabel">Menampilkan 10 produk tersedia</p>
+      </div>
+      <select id="sortSelect" class="bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium text-slate-700 focus:outline-none focus:border-[#16A34A]">
+        <option value="featured">Urutkan: Rekomendasi</option>
+        <option value="price-asc">Harga: Terendah</option>
+        <option value="price-desc">Harga: Tertinggi</option>
+      </select>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+  </main>
+
+  <!-- Recipe / Product Detail Modal -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 relative">
+      <button id="closeDetailModal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
+      <div id="detailModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Shopping Cart Drawer -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div id="cartBackdrop" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs"></div>
+    <aside class="fixed right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col z-10">
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">Keranjang Belanja</h3>
+          <p class="text-xs text-slate-500">Pengiriman ke <span id="cartAreaLabel" class="font-semibold text-[#16A34A]">Medan</span></p>
+        </div>
+        <button id="closeCartBtn" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">✕</button>
+      </div>
+
+      <!-- Cart Items List -->
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+      <!-- Cart Summary & Checkout -->
+      <div class="p-5 border-t border-slate-200 bg-slate-50 space-y-3">
+        <!-- Delivery Slot -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Slot Pengiriman</label>
+          <select id="deliverySlot" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs">
+            <option value="Same Day (15:00 - 18:00)">Same Day — Hari Ini (15:00 - 18:00)</option>
+            <option value="Besok Pagi (07:00 - 10:00)">Besok Pagi — Panen Baru (07:00 - 10:00)</option>
+          </select>
+        </div>
+
+        <!-- Promo Code -->
+        <div class="flex gap-2">
+          <input type="text" id="promoInput" placeholder="Kode promo (coba: FRESHBOKS20)" class="flex-1 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs uppercase" />
+          <button id="applyPromoBtn" class="bg-slate-800 hover:bg-slate-900 text-white px-3.5 py-2 rounded-xl text-xs font-semibold">Pakai</button>
+        </div>
+        <p id="promoMessage" class="text-xs hidden"></p>
+
+        <!-- Totals -->
+        <div class="space-y-1 text-xs pt-2 border-t border-slate-200">
+          <div class="flex justify-between text-slate-600">
+            <span>Subtotal</span>
+            <span id="subtotalText">Rp0</span>
+          </div>
+          <div class="flex justify-between text-emerald-600 font-medium" id="discountRow">
+            <span>Diskon Promo</span>
+            <span id="discountText">-Rp0</span>
+          </div>
+          <div class="flex justify-between text-slate-600">
+            <span>Ongkos Kirim</span>
+            <span id="shippingText">Rp10.000</span>
+          </div>
+          <div class="flex justify-between text-base font-extrabold text-slate-900 pt-1">
+            <span>Total Bayar</span>
+            <span id="totalText">Rp0</span>
+          </div>
+        </div>
+
+        <button id="checkoutBtn" class="w-full bg-[#16A34A] hover:bg-[#15803D] disabled:bg-slate-300 text-white font-bold py-3 rounded-xl text-sm shadow transition">
+          Checkout Sekarang
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Live Order Tracking Modal -->
+  <div id="trackerModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
+      <button id="closeTrackerModal" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">✕</button>
+      <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full mb-2">Status Pesanan Aktif</span>
+      <h3 class="text-xl font-extrabold text-slate-900 mb-1" id="orderIdLabel">Order #FB-202688</h3>
+      <p class="text-xs text-slate-500 mb-5" id="orderSlotLabel">Estimasi tiba: Hari Ini (15:00 - 18:00)</p>
+
+      <div class="space-y-4 mb-6" id="trackingSteps"></div>
+
+      <button id="advanceStatusBtn" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2.5 rounded-xl text-xs transition">
+        Simulasikan Tahap Pengiriman Berikutnya →
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-8 px-4 text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <span class="font-extrabold text-slate-800 text-sm">Fresh<span class="text-[#16A34A]">Boks</span></span>
+        <p class="mt-1">Platform Farm-to-Table & Meal Kit Siap Masak Indonesia.</p>
+      </div>
+      <p>© 2026 FreshBoks. Built with Waterfall SDLC Methodology.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
